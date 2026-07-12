@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Boid Simulation</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="app">
+    <canvas id="sim-canvas"></canvas>
+
+    <aside id="panel">
+      <h1>Boid Simulation</h1>
+
+      <div class="control">
+        <label for="separationWeight">Separation <span class="value" id="separationWeight-value">1.6</span></label>
+        <input type="range" id="separationWeight" min="0" max="4" step="0.05" value="1.6" />
+      </div>
+
+      <div class="control">
+        <label for="alignmentWeight">Alignment <span class="value" id="alignmentWeight-value">1.0</span></label>
+        <input type="range" id="alignmentWeight" min="0" max="4" step="0.05" value="1.0" />
+      </div>
+
+      <div class="control">
+        <label for="cohesionWeight">Cohesion <span class="value" id="cohesionWeight-value">1.0</span></label>
+        <input type="range" id="cohesionWeight" min="0" max="4" step="0.05" value="1.0" />
+      </div>
+
+      <div class="control">
+        <label for="perceptionRadius">Perception radius <span class="value" id="perceptionRadius-value">60</span></label>
+        <input type="range" id="perceptionRadius" min="10" max="150" step="1" value="60" />
+      </div>
+
+      <div class="control">
+        <label for="separationRadius">Separation radius <span class="value" id="separationRadius-value">24</span></label>
+        <input type="range" id="separationRadius" min="5" max="80" step="1" value="24" />
+      </div>
+
+      <div class="control">
+        <label for="maxSpeed">Max speed <span class="value" id="maxSpeed-value">4.0</span></label>
+        <input type="range" id="maxSpeed" min="1" max="10" step="0.1" value="4.0" />
+      </div>
+
+      <div class="control">
+        <label for="maxForce">Max force <span class="value" id="maxForce-value">0.15</span></label>
+        <input type="range" id="maxForce" min="0.01" max="1" step="0.01" value="0.15" />
+      </div>
+
+      <div class="control">
+        <label for="trailFade">Trail fade <span class="value" id="trailFade-value">40</span></label>
+        <input type="range" id="trailFade" min="5" max="255" step="1" value="40" />
+      </div>
+
+      <div class="control">
+        <label for="numBoids">Boid count <span class="value" id="numBoids-value">200</span></label>
+        <input type="range" id="numBoids" min="10" max="800" step="1" value="200" />
+      </div>
+
+      <div class="control buttons">
+        <button id="wrap-toggle">Edges: Wrap</button>
+        <button id="reset-flock">Reset flock</button>
+      </div>
+    </aside>
+  </div>
+
+  <script src="js/vector.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/boid.js"></script>
+  <script src="js/flock.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/gui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
