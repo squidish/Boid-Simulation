@@ -1,0 +1,83 @@
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: rgb(10, 12, 20);
+  font-family: "JetBrains Mono", "SF Mono", "Menlo", monospace;
+  color: #e8e8ec;
+}
+
+#app {
+  display: flex;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+#sim-canvas {
+  flex: 1 1 auto;
+  display: block;
+  min-width: 0;
+  min-height: 0;
+}
+
+#panel {
+  flex: 0 0 260px;
+  background: rgb(30, 30, 36);
+  padding: 16px;
+  overflow-y: auto;
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+#panel h1 {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0 0 16px;
+  color: #f0a860;
+}
+
+.control {
+  margin-bottom: 14px;
+}
+
+.control label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #b8b8c0;
+  margin-bottom: 4px;
+}
+
+.control .value {
+  color: #f0a860;
+}
+
+.control input[type="range"] {
+  width: 100%;
+  accent-color: #f0a860;
+}
+
+.control.buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.control.buttons button {
+  background: #2c2c34;
+  color: #e8e8ec;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  padding: 8px;
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.control.buttons button:hover {
+  background: #3a3a44;
+}
