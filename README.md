@@ -5,6 +5,8 @@ tweaking flocking behavior in real time. Two versions live side by side:
 a Python/Pygame original and a dependency-free JS/Canvas port for sharing
 in a browser.
 
+**Live demo:** https://squidish.github.io/Boid-Simulation/
+
 ## Python (Pygame)
 
 ```bash
@@ -25,19 +27,24 @@ Structure:
 
 ## JS (Canvas)
 
-No build step, no dependencies — just open `web/index.html` in a browser,
-or serve the `web/` folder with any static file server:
+Live at https://squidish.github.io/Boid-Simulation/ (served via GitHub
+Pages from the `docs/` folder). No build step, no dependencies — you can
+also just open `docs/index.html` directly in a browser, or serve the
+`docs/` folder with any static file server:
 
 ```bash
-python3 -m http.server 8000 --directory web
+python3 -m http.server 8000 --directory docs
 ```
 
 Structure mirrors the Python version 1:1, loaded as plain (non-module)
 scripts in dependency order:
-- `web/js/vector.js` → `web/js/config.js` → `web/js/boid.js` →
-  `web/js/flock.js` → `web/js/renderer.js` → `web/js/gui.js` → `web/js/main.js`
-- `web/index.html` — canvas + parameter panel markup
-- `web/css/style.css` — dark theme matching the Pygame version
+- `docs/js/vector.js` → `docs/js/config.js` → `docs/js/boid.js` →
+  `docs/js/flock.js` → `docs/js/renderer.js` → `docs/js/gui.js` → `docs/js/main.js`
+- `docs/index.html` — canvas + parameter panel markup
+- `docs/css/style.css` — dark theme matching the Pygame version
+
+(The folder is named `docs/` rather than `web/` because GitHub Pages'
+"deploy from a branch" option only serves `/` or `/docs`.)
 
 The canvas is a flex sibling of the panel and resizes via `ResizeObserver`
 rather than manual window-resize math.
