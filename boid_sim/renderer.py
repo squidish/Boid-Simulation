@@ -19,8 +19,18 @@ class Renderer:
     def __init__(self, screen: pygame.Surface, config: SimConfig):
         self.screen = screen
         self.config = config
-        self.fade_overlay = pygame.Surface((config.width, config.height)).convert()
+        self._build_fade_overlay()
+        self.screen.fill(BACKGROUND_COLOR)
+
+    def _build_fade_overlay(self) -> None:
+        self.fade_overlay = pygame.Surface((self.config.width, self.config.height)).convert()
         self.fade_overlay.fill(BACKGROUND_COLOR)
+
+    def resize(self, screen: pygame.Surface) -> None:
+        """Call after the sim surface has been recreated at a new size
+        (e.g. following a window resize)."""
+        self.screen = screen
+        self._build_fade_overlay()
         self.screen.fill(BACKGROUND_COLOR)
 
     def draw(self, flock: Flock) -> None:

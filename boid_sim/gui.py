@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import pygame
 import pygame_gui
-from pygame_gui.elements import UIButton, UIHorizontalSlider, UILabel
+from pygame_gui.elements import UIButton, UIHorizontalSlider, UILabel, UIPanel
 
 from .config import SimConfig
 from .flock import Flock
@@ -22,6 +22,13 @@ class ParamPanel:
         self.sliders: dict[str, UIHorizontalSlider] = {}
         self.value_labels: dict[str, UILabel] = {}
 
+        # Anchored at x = config.width so widgets land in the reserved strip
+        # to the right of the simulation area, not on top of it.
+        self.container = UIPanel(
+            relative_rect=pygame.Rect(config.width, 0, PANEL_WIDTH, config.height),
+            manager=manager,
+        )
+
         y = 10
         y = self._add_slider("separation_weight", "Separation", 0.0, 4.0, y)
         y = self._add_slider("alignment_weight", "Alignment", 0.0, 4.0, y)
@@ -38,12 +45,14 @@ class ParamPanel:
             relative_rect=pygame.Rect(10, y, PANEL_WIDTH - 20, 30),
             text=self._wrap_label(),
             manager=manager,
+            container=self.container,
         )
         y += 40
         self.reset_button = UIButton(
             relative_rect=pygame.Rect(10, y, PANEL_WIDTH - 20, 30),
             text="Reset flock",
             manager=manager,
+            container=self.container,
         )
 
     def _wrap_label(self) -> str:
@@ -54,6 +63,7 @@ class ParamPanel:
             relative_rect=pygame.Rect(10, y, PANEL_WIDTH - 20, 20),
             text=label,
             manager=self.manager,
+            container=self.container,
         )
         y += 20
         slider = UIHorizontalSlider(
@@ -61,9 +71,16 @@ class ParamPanel:
             start_value=getattr(self.config, attr),
             value_range=(lo, hi),
             manager=self.manager,
+            container=self.container,
         )
         self.sliders[attr] = slider
         return y + 30
+
+    def reposition(self) -> None:
+        """Call after config.width/config.height change (e.g. window resize)
+        to keep the panel docked to the right edge at full height."""
+        self.container.set_relative_position((self.config.width, 0))
+        self.container.set_dimensions((PANEL_WIDTH, self.config.height))
 
     def handle_event(self, event: pygame.event.Event) -> None:
         if event.type == pygame_gui.UI_BUTTON_PRESSED:
